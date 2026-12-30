@@ -108,7 +108,6 @@ function OverviewPage({ snapshot, navigate }) {
         eyebrow="Field operations"
         title="A clear view of every sortie."
         detail="Aircraft status, mission activity and follow-up records in one place."
-        action={<StatusTag tone="warning">SIMULATION DATA</StatusTag>}
       />
       <section className="current-mission">
         <div className="mission-orbit" aria-hidden="true"><span /><span /></div>
@@ -128,7 +127,7 @@ function OverviewPage({ snapshot, navigate }) {
 
       <div className="ops-metrics">
         <Metric label="Battery estimate" value={`${telemetry.batteryPercent}%`} note="Sample value · simulated" accent="metric-lime" />
-        <Metric label="Air time today" value={`${usage.todayMinutes} min`} note="Across ${usage.todaySorties} sample sorties" />
+        <Metric label="Air time today" value={`${usage.todayMinutes} min`} note={`Across ${usage.todaySorties} sample sorties`} />
         <Metric label="Coverage logged" value={`${usage.weeklyHectares} ha`} note="Demo history · not measured" accent="metric-blue" />
         <Metric label="Next service check" value={`${aircraft.serviceDueHours} h`} note="Mock maintenance schedule" accent="metric-orange" />
       </div>
@@ -209,7 +208,7 @@ function MissionsPage({ snapshot, onMissionSaved }) {
 
   return (
     <>
-      <SectionTitle eyebrow="Mission records" title="Plan, fly, review." detail="A demonstration log for mission drafts and past usage. It is not connected to an aircraft." />
+      <SectionTitle eyebrow="Mission records" title="Plan, record, review." detail="A demonstration log for mission drafts and past usage. It is not connected to an aircraft." />
       <section className="ops-panel draft-panel">
         <div className="panel-heading">
           <div><p className="ops-eyebrow">New record</p><h2>Save a mission draft</h2></div>
@@ -301,7 +300,7 @@ function MaintenancePage({ aircraft, records }) {
       <div className="ops-metrics">
         <Metric label="Next inspection" value={`${aircraft.serviceDueHours} h`} note="Demo interval remaining" accent="metric-orange" />
         <Metric label="Battery cycles" value={aircraft.batteryCycles} note="Sample pack history" accent="metric-lime" />
-        <Metric label="Open service items" value="0" note="No real aircraft inspected" />
+        <Metric label="Open service items" value="n/a" note="No real aircraft inspected" />
       </div>
       <section className="ops-panel recent-panel">
         <div className="panel-heading"><div><p className="ops-eyebrow">Maintenance record</p><h2>Inspection and service notes</h2></div><StatusTag>Mock entries</StatusTag></div>
@@ -333,7 +332,7 @@ export default function OperationsDashboard() {
         const data = await getOperations()
         if (!active) return
         setSnapshot(data)
-        setLastUpdated(data.generatedAt)
+        setLastUpdated(data.data.generatedAt)
         setError('')
       } catch (requestError) {
         if (!active) return

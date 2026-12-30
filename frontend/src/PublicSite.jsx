@@ -107,7 +107,7 @@ export default function PublicSite() {
         <section className="public-hero">
           <div className="hero-copy">
             <p className="hero-kicker"><span /> Agricultural mapping · Aero Scout X</p>
-            <h1>Read the whole field, <em>not just a sample.</em></h1>
+            <h1>Read the whole field, not just a sample.</h1>
             <p className="hero-lede">
               A modular quadcopter concept for repeatable crop imagery, field notes
               and a clearer view of what is changing between visits.
