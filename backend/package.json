@@ -1,0 +1,9 @@
+{
+  "name": "aero-scout-demo-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "test": "node --test"
+  }
+}
