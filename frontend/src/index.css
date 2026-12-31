@@ -1,7 +1,13 @@
 :root {
   font-family: Inter, "Segoe UI", Arial, sans-serif;
-  color: #172e30;
-  background: #f1f4ef;
+  color: #0d1b39;
+  background: #f4f7f8;
+  --brand-navy: #0d1b39;
+  --brand-deep: #0e1737;
+  --brand-teal: #18c6c2;
+  --brand-blue: #127b93;
+  --brand-orange: #f56009;
+  --brand-gold: #fcae0c;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -42,13 +48,13 @@ a {
 button:focus-visible,
 a:focus-visible,
 input:focus-visible {
-  outline: 3px solid #d5df79;
+  outline: 3px solid #fcae0c;
   outline-offset: 3px;
 }
 
 ::selection {
-  color: #102c30;
-  background: #dce79a;
+  color: #0d1b39;
+  background: #fcae0c;
 }
 
 @media (prefers-reduced-motion: reduce) {

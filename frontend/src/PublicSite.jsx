@@ -1,3 +1,5 @@
+import { useState } from 'react'
+
 const designTargets = [
   {
     value: '34 min',
@@ -39,48 +41,52 @@ const workflow = [
   },
 ]
 
-function DroneIllustration() {
+const heroImages = [
+  { src: '/AeroScout1.png', alt: 'Illustrated Aero Scout bird', label: 'Bird artwork' },
+  { src: '/AeroScout2.svg', alt: 'Aero Scout emblem', label: 'Brand emblem' },
+]
+
+function HeroCarousel() {
+  const [activeIndex, setActiveIndex] = useState(0)
+  const activeImage = heroImages[activeIndex]
+  const secondaryImage = heroImages[(activeIndex + 1) % heroImages.length]
+
   return (
-    <div className="hero-figure">
-      <svg className="field-graphic" viewBox="0 0 680 520" aria-hidden="true">
-        <defs>
-          <pattern id="field-grid" width="32" height="32" patternUnits="userSpaceOnUse">
-            <path d="M32 0H0V32" fill="none" stroke="currentColor" strokeOpacity=".13" />
-          </pattern>
-          <linearGradient id="field-wash" x1="0" x2="1" y1="0" y2="1">
-            <stop offset="0" stopColor="#dce8a3" stopOpacity=".78" />
-            <stop offset="1" stopColor="#8eb6a1" stopOpacity=".38" />
-          </linearGradient>
-        </defs>
-        <rect x="34" y="24" width="612" height="468" rx="26" fill="#163a3c" />
-        <rect x="34" y="24" width="612" height="468" rx="26" fill="url(#field-grid)" />
-        <path d="M63 362 212 309l90 47 125-126 181 29v192H63z" fill="url(#field-wash)" opacity=".86" />
-        <path d="m75 396 145-51m-125 75 153-55m-119 88 151-56m28-84 74 40m-41-70 74 39m-42-68 73 39m-43-70 74 40m-38-70 71 38m-39-70 72 39"
-          fill="none" stroke="#f0edcf" strokeOpacity=".38" strokeWidth="2" />
-        <path d="M115 170c102-89 191-59 258 11s127 92 218 5" fill="none" stroke="#d7e87d" strokeDasharray="5 9" strokeWidth="2" />
-        <circle cx="115" cy="170" r="6" fill="#d7e87d" />
-        <circle cx="591" cy="186" r="6" fill="#d7e87d" />
-        <g transform="translate(356 215)">
-          <path d="M-126-60-33-13m159-47L33-13M-126 60-33 13m159 47L33 13" fill="none" stroke="#e8ecdc" strokeLinecap="round" strokeWidth="12" />
-          <path d="M-39-16 0-27l39 11 8 25-8 18L0 34l-39-18-8-18z" fill="#e2e8d4" />
-          <path d="M-7 32h14l12 35h-38z" fill="#b9cf79" />
-          <path d="M-147-70h42m210 0h42m-294 140h42m210 0h42" fill="none" stroke="#d7e87d" strokeLinecap="round" strokeWidth="5" />
-          <ellipse cx="-126" cy="-60" rx="32" ry="7" fill="none" stroke="#d7e87d" strokeOpacity=".78" strokeWidth="3" />
-          <ellipse cx="126" cy="-60" rx="32" ry="7" fill="none" stroke="#d7e87d" strokeOpacity=".78" strokeWidth="3" />
-          <ellipse cx="-126" cy="60" rx="32" ry="7" fill="none" stroke="#d7e87d" strokeOpacity=".78" strokeWidth="3" />
-          <ellipse cx="126" cy="60" rx="32" ry="7" fill="none" stroke="#d7e87d" strokeOpacity=".78" strokeWidth="3" />
-        </g>
-        <g fill="#e7eddb" fontFamily="sans-serif" fontSize="11">
-          <text x="66" y="62">FIELD SCAN / CONCEPT</text>
-          <text x="495" y="458">LOCAL GRID ONLY</text>
-        </g>
-        <path d="M75 458h70m-70 0v-70" fill="none" stroke="#d7e87d" strokeWidth="2" />
-        <circle cx="356" cy="215" r="130" fill="none" stroke="#d7e87d" strokeOpacity=".2" />
-        <circle cx="356" cy="215" r="166" fill="none" stroke="#d7e87d" strokeOpacity=".12" />
-      </svg>
-      <div className="figure-caption">
+    <div className="hero-figure hero-carousel" role="group" aria-roledescription="carousel" aria-label="Aero Scout artwork">
+      <div className="hero-image-card secondary" aria-hidden="true">
+        <img src={secondaryImage.src} alt="" width="1024" height="1024" />
+      </div>
+      <div
+        className="hero-image-card primary"
+        id="hero-slide"
+        role="group"
+        aria-roledescription="slide"
+        aria-label={`${activeImage.label}, ${activeIndex + 1} of ${heroImages.length}`}
+      >
+        <img src={activeImage.src} alt={activeImage.alt} width="1024" height="1024" />
+      </div>
+      <div className="hero-carousel-controls" role="group" aria-label="Artwork carousel controls">
+        <span className="hero-image-label" aria-live="polite">{activeImage.label}</span>
+        <button
+          type="button"
+          aria-label="Previous artwork"
+          aria-controls="hero-slide"
+          onClick={() => setActiveIndex((activeIndex + heroImages.length - 1) % heroImages.length)}
+        >
+          <span aria-hidden="true">←</span>
+        </button>
+        <button
+          type="button"
+          aria-label="Next artwork"
+          aria-controls="hero-slide"
+          onClick={() => setActiveIndex((activeIndex + 1) % heroImages.length)}
+        >
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+      <div className="figure-caption" aria-live="polite">
         <span className="figure-dot" />
-        Concept illustration · schematic field grid
+        Concept artwork · {activeImage.label}
       </div>
     </div>
   )
@@ -92,7 +98,7 @@ export default function PublicSite() {
       <a className="skip-link" href="#main-content">Skip to content</a>
       <header className="public-header">
         <a className="public-brand" href="/" aria-label="Aero Scout home">
-          <span className="brand-symbol" aria-hidden="true">A</span>
+          <img className="brand-logo" src="/AeroScout2.svg" alt="" />
           <span><strong>Aero Scout</strong><small>Field systems</small></span>
         </a>
         <nav className="public-nav" aria-label="Main navigation">
@@ -118,7 +124,7 @@ export default function PublicSite() {
             </div>
             <p className="hero-disclaimer">Concept-stage platform · figures below are targets and projections, not verified field results.</p>
           </div>
-          <DroneIllustration />
+          <HeroCarousel />
         </section>
 
         <section className="public-intro" aria-labelledby="intro-title">
@@ -197,7 +203,7 @@ export default function PublicSite() {
 
       <footer className="public-footer">
         <a className="public-brand footer-brand" href="/">
-          <span className="brand-symbol" aria-hidden="true">A</span>
+          <img className="brand-logo" src="/AeroScout2.svg" alt="" />
           <span><strong>Aero Scout</strong><small>Field systems</small></span>
         </a>
         <p>Concept information only. No flight-control service is provided by this site.</p>
