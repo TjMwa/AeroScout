@@ -42,8 +42,8 @@ const workflow = [
 ]
 
 const heroImages = [
-  { src: '/AeroScout1.png', alt: 'Illustrated Aero Scout bird', label: 'Bird artwork' },
-  { src: '/AeroScout2.svg', alt: 'Aero Scout emblem', label: 'Brand emblem' },
+  { src: '/AeroScout1.png', alt: 'Illustrated Aero Scout bird', label: 'Bird artwork', theme: 'bird' },
+  { src: '/AeroscoutDrone.jpeg', alt: 'Illustration of the Aero Scout quadcopter', label: 'Drone artwork', theme: 'drone' },
 ]
 
 function HeroCarousel() {
@@ -53,11 +53,11 @@ function HeroCarousel() {
 
   return (
     <div className="hero-figure hero-carousel" role="group" aria-roledescription="carousel" aria-label="Aero Scout artwork">
-      <div className="hero-image-card secondary" aria-hidden="true">
+      <div className={`hero-image-card hero-image-card--${secondaryImage.theme} secondary`} aria-hidden="true">
         <img src={secondaryImage.src} alt="" width="1024" height="1024" />
       </div>
       <div
-        className="hero-image-card primary"
+        className={`hero-image-card hero-image-card--${activeImage.theme} primary`}
         id="hero-slide"
         role="group"
         aria-roledescription="slide"

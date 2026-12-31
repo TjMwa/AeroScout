@@ -50,22 +50,22 @@ function FieldMap({ telemetry }) {
         <desc id="map-desc">Schematic local grid and sample survey path. Not GPS or navigation data.</desc>
         <defs>
           <pattern id="ops-grid" width="22" height="22" patternUnits="userSpaceOnUse">
-            <path d="M22 0H0V22" fill="none" stroke="#87aa9d" strokeOpacity=".13" strokeWidth=".7" />
+            <path d="M22 0H0V22" fill="none" stroke="#8fa9c8" strokeOpacity=".16" strokeWidth=".7" />
           </pattern>
         </defs>
-        <rect width="440" height="250" rx="12" fill="#112d32" />
+        <rect width="440" height="250" rx="12" fill="#101f3e" />
         <rect width="440" height="250" rx="12" fill="url(#ops-grid)" />
-        <path d="M54 43 353 34l35 170-299 9z" fill="#527e68" fillOpacity=".18" stroke="#8eb99c" strokeOpacity=".55" strokeWidth="1.5" />
-        <g stroke="#8eb99c" strokeOpacity=".22" strokeDasharray="3 5">
+        <path d="M54 43 353 34l35 170-299 9z" fill="#127b93" fillOpacity=".22" stroke="#18c6c2" strokeOpacity=".55" strokeWidth="1.5" />
+        <g stroke="#18c6c2" strokeOpacity=".22" strokeDasharray="3 5">
           <path d="m81 51 24 164m28-165 24 164m29-165 24 164m29-165 24 164m29-165 24 164m29-165 24 164" />
           <path d="m66 81 301-9m-296 39 305-9m-298 39 305-9m-296 39 301-9" />
         </g>
-        <path d="M82 57h268v29H82v29h268v29H82v29h268v27" fill="none" stroke="#d5dd79" strokeDasharray="5 5" strokeWidth="2" />
-        <circle cx="82" cy="57" r="5" fill="#a2cbb3" />
-        <circle cx={markerX} cy={markerY} r="12" fill="#e79161" fillOpacity=".18" stroke="#e79161" />
-        <circle cx={markerX} cy={markerY} r="4" fill="#f3a277" />
-        <text x="20" y="232" fill="#9db0a8" fontSize="10">LOCAL GRID · ILLUSTRATIVE ONLY</text>
-        <text x="300" y="24" fill="#9db0a8" fontSize="9">NO GPS FIX</text>
+        <path d="M82 57h268v29H82v29h268v29H82v29h268v27" fill="none" stroke="#fcae0c" strokeDasharray="5 5" strokeWidth="2" />
+        <circle cx="82" cy="57" r="5" fill="#18c6c2" />
+        <circle cx={markerX} cy={markerY} r="12" fill="#f56009" fillOpacity=".18" stroke="#f56009" />
+        <circle cx={markerX} cy={markerY} r="4" fill="#ff9a54" />
+        <text x="20" y="232" fill="#a4b1c2" fontSize="10">LOCAL GRID · ILLUSTRATIVE ONLY</text>
+        <text x="300" y="24" fill="#a4b1c2" fontSize="9">NO GPS FIX</text>
       </svg>
       <div className="map-legend">
         <span><i className="legend-route" /> Sample survey path</span>
@@ -88,8 +88,8 @@ function TrendChart({ samples }) {
     <div className="trend-chart">
       <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Simulated battery trend over recent samples">
         <path d={`M0 40H${width}M0 90H${width}M0 140H${width}`} stroke="#ffffff" strokeOpacity=".08" />
-        <polyline points={points} fill="none" stroke="#d7df79" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-        <circle cx={width} cy={points.split(' ').at(-1)?.split(',')[1]} r="4" fill="#e99165" />
+        <polyline points={points} fill="none" stroke="#18c6c2" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+        <circle cx={width} cy={points.split(' ').at(-1)?.split(',')[1]} r="4" fill="#f56009" />
       </svg>
       <div className="chart-labels"><span>Earlier</span><span>Now · simulated</span></div>
     </div>
@@ -360,7 +360,7 @@ export default function OperationsDashboard() {
       <a className="skip-link" href="#ops-main">Skip to dashboard content</a>
       <aside className="ops-sidebar">
         <a className="ops-brand" href="/" aria-label="Aero Scout public website">
-          <span className="brand-symbol" aria-hidden="true">A</span>
+          <img className="brand-logo" src="/AeroScout2.svg" alt="" />
           <span><strong>Aero Scout</strong><small>Operations desk</small></span>
         </a>
         <p className="nav-heading">WORKSPACE</p>

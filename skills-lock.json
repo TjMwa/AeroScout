@@ -1,10 +1,40 @@
 {
   "skills": {
+    "engineering-system-designer": {
+      "commit": "0c9ba14756abcd07f109728458f78201cd770969",
+      "computedHash": "7fd74211c13a76a524dc6878d8a8f2cc3e290ee6c709a38e0d9430d3e84bc23d",
+      "installMode": "copy",
+      "skillPath": "skills/engineering-system-designer/SKILL.md",
+      "source": "PeterHdd/agent-skills",
+      "sourceType": "github"
+    },
     "frontend-design": {
       "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
       "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
       "skillPath": "skills/frontend-design/SKILL.md",
       "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "prompt-engineering-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "43a132e356dc47396a0138d260c0e6d6934254a45e9582321a54b14b0667a85b",
+      "skillPath": "plugins/llm-application-dev/skills/prompt-engineering-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "promptify": {
+      "commit": "9b0e00ad1b941165e2506545bbfddafa34cf2cb8",
+      "computedHash": "65ebc1ec84af3b4e8e398d716cf6e1b31f2f59a7261a6412fb04ffc67986beb4",
+      "skillPath": "skills/promptify/SKILL.md",
+      "source": "intellectronica/agent-skills",
+      "sourceType": "github"
+    },
+    "senior-fullstack": {
+      "commit": "eddb3e287e83e2bf26e9675e9cc7d918b1475003",
+      "computedHash": "65dec187a66bc104e621de128823c7ba072582bd819b9692fed33e516904e95c",
+      "installMode": "copy",
+      "skillPath": "cli-tool/components/skills/development/senior-fullstack/SKILL.md",
+      "source": "davila7/claude-code-templates",
       "sourceType": "github"
     }
   },

@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Build and test output
+dist/
+coverage/
+
+# Environment and MySQL credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Database dumps and runtime files
+*.sql.gz
+*.sql.bak
+*.dump
+mysql-data/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# README files
+README*
+**/README*
