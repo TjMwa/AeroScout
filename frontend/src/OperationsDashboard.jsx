@@ -96,6 +96,37 @@ function TrendChart({ samples }) {
   )
 }
 
+function MissionBars({ missions }) {
+  const width = 560
+  const height = 170
+  const chartHeight = 118
+  const chartBottom = 130
+  const maximum = Math.max(...missions.map((mission) => mission.durationMinutes), 1)
+  const barWidth = 46
+  const gap = (width - barWidth * missions.length) / (missions.length + 1)
+
+  return (
+    <div className="bar-chart">
+      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Mission durations for recent sample sorties">
+        <path d={`M0 40H${width}M0 85H${width}M0 ${chartBottom}H${width}`} stroke="#ffffff" strokeOpacity=".08" />
+        {missions.map((mission, index) => {
+          const barHeight = mission.durationMinutes === 0 ? 4 : (mission.durationMinutes / maximum) * chartHeight
+          const x = gap + index * (barWidth + gap)
+          const y = chartBottom - barHeight
+          return (
+            <g key={mission.id}>
+              <rect x={x} y={y} width={barWidth} height={barHeight} rx="3" fill={index === 0 ? '#f56009' : '#18c6c2'} opacity={index === 0 ? 1 : .72} />
+              <text x={x + barWidth / 2} y={chartBottom - barHeight - 7} fill="#dfe8e1" fontSize="10" textAnchor="middle">{mission.durationMinutes}m</text>
+              <text x={x + barWidth / 2} y="158" fill="#82988e" fontSize="8" textAnchor="middle">{mission.id.replace('DEMO-', 'D')}</text>
+            </g>
+          )
+        })}
+      </svg>
+      <div className="chart-labels"><span>Recent mission duration</span><span>Minutes · simulated</span></div>
+    </div>
+  )
+}
+
 function StatusTag({ children, tone = 'neutral' }) {
   return <span className={`status-tag ${tone}`}>{children}</span>
 }
@@ -150,6 +181,14 @@ function OverviewPage({ snapshot, navigate }) {
           <p className="panel-note">Generated sample values. Not a battery sensor feed.</p>
         </section>
       </div>
+
+      <section className="ops-panel mission-chart-panel">
+        <div className="panel-heading">
+          <div><p className="ops-eyebrow">Sortie comparison</p><h2>Recent mission durations</h2></div>
+          <StatusTag>Bar chart</StatusTag>
+        </div>
+        <MissionBars missions={recentMissions.slice(0, 5)} />
+      </section>
 
       <section className="ops-panel recent-panel">
         <div className="panel-heading">

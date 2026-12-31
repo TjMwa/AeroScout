@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 const designTargets = [
   {
@@ -41,15 +41,30 @@ const workflow = [
   },
 ]
 
-const heroImages = [
-  { src: '/AeroScout1.png', alt: 'Illustrated Aero Scout bird', label: 'Bird artwork', theme: 'bird' },
-  { src: '/AeroscoutDrone.jpeg', alt: 'Illustration of the Aero Scout quadcopter', label: 'Drone artwork', theme: 'drone' },
+const heroSlides = [
+  {
+    src: '/AeroScout1.png',
+    alt: 'Illustrated Aero Scout bird',
+    label: 'Bird-inspired concept',
+    theme: 'bird',
+    kicker: 'Agricultural mapping · Aero Scout X',
+    title: 'Read the whole field, not just a sample.',
+    lede: 'A modular quadcopter concept for repeatable crop imagery, field notes and a clearer view of what is changing between visits.',
+  },
+  {
+    src: '/AeroscoutDrone.jpeg',
+    alt: 'Illustration of the Aero Scout quadcopter',
+    label: 'Modular aircraft concept',
+    theme: 'drone',
+    kicker: 'A repeatable survey platform',
+    title: 'Plan the flight. Review the evidence.',
+    lede: 'Pair mission planning, consistent image capture and post-flight records in a single field operations workflow.',
+  },
 ]
 
-function HeroCarousel() {
-  const [activeIndex, setActiveIndex] = useState(0)
-  const activeImage = heroImages[activeIndex]
-  const secondaryImage = heroImages[(activeIndex + 1) % heroImages.length]
+function HeroCarousel({ activeIndex, setActiveIndex }) {
+  const activeImage = heroSlides[activeIndex]
+  const secondaryImage = heroSlides[(activeIndex + 1) % heroSlides.length]
 
   return (
     <div className="hero-figure hero-carousel" role="group" aria-roledescription="carousel" aria-label="Aero Scout artwork">
@@ -61,7 +76,7 @@ function HeroCarousel() {
         id="hero-slide"
         role="group"
         aria-roledescription="slide"
-        aria-label={`${activeImage.label}, ${activeIndex + 1} of ${heroImages.length}`}
+        aria-label={`${activeImage.label}, ${activeIndex + 1} of ${heroSlides.length}`}
       >
         <img src={activeImage.src} alt={activeImage.alt} width="1024" height="1024" />
       </div>
@@ -71,7 +86,7 @@ function HeroCarousel() {
           type="button"
           aria-label="Previous artwork"
           aria-controls="hero-slide"
-          onClick={() => setActiveIndex((activeIndex + heroImages.length - 1) % heroImages.length)}
+          onClick={() => setActiveIndex((activeIndex + heroSlides.length - 1) % heroSlides.length)}
         >
           <span aria-hidden="true">←</span>
         </button>
@@ -79,7 +94,7 @@ function HeroCarousel() {
           type="button"
           aria-label="Next artwork"
           aria-controls="hero-slide"
-          onClick={() => setActiveIndex((activeIndex + 1) % heroImages.length)}
+          onClick={() => setActiveIndex((activeIndex + 1) % heroSlides.length)}
         >
           <span aria-hidden="true">→</span>
         </button>
@@ -93,6 +108,18 @@ function HeroCarousel() {
 }
 
 export default function PublicSite() {
+  const [activeIndex, setActiveIndex] = useState(0)
+  const [carouselPaused, setCarouselPaused] = useState(false)
+  const activeSlide = heroSlides[activeIndex]
+
+  useEffect(() => {
+    if (carouselPaused) return undefined
+    const interval = window.setInterval(() => {
+      setActiveIndex((currentIndex) => (currentIndex + 1) % heroSlides.length)
+    }, 6_000)
+    return () => window.clearInterval(interval)
+  }, [carouselPaused])
+
   return (
     <div className="public-site">
       <a className="skip-link" href="#main-content">Skip to content</a>
@@ -110,21 +137,26 @@ export default function PublicSite() {
       </header>
 
       <main id="main-content">
-        <section className="public-hero">
+        <section
+          className="public-hero"
+          onMouseEnter={() => setCarouselPaused(true)}
+          onMouseLeave={() => setCarouselPaused(false)}
+          onFocus={() => setCarouselPaused(true)}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setCarouselPaused(false)
+          }}
+        >
           <div className="hero-copy">
-            <p className="hero-kicker"><span /> Agricultural mapping · Aero Scout X</p>
-            <h1>Read the whole field, not just a sample.</h1>
-            <p className="hero-lede">
-              A modular quadcopter concept for repeatable crop imagery, field notes
-              and a clearer view of what is changing between visits.
-            </p>
+            <p className="hero-kicker"><span /> {activeSlide.kicker}</p>
+            <h1 key={`title-${activeIndex}`}>{activeSlide.title}</h1>
+            <p className="hero-lede" key={`lede-${activeIndex}`}>{activeSlide.lede}</p>
             <div className="hero-actions">
               <a className="button button-green" href="#platform">Explore the aircraft</a>
               <a className="text-link" href="/operations">View the operations demo <span aria-hidden="true">↗</span></a>
             </div>
             <p className="hero-disclaimer">Concept-stage platform · figures below are targets and projections, not verified field results.</p>
           </div>
-          <HeroCarousel />
+          <HeroCarousel activeIndex={activeIndex} setActiveIndex={setActiveIndex} />
         </section>
 
         <section className="public-intro" aria-labelledby="intro-title">
